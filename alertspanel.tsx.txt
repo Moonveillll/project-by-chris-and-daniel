@@ -1,0 +1,27 @@
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { AlertCircle, CheckCircle, Info } from "lucide-react";
+
+export const AlertsPanel = () => {
+  const alerts = [
+    { type: "success", message: "Irrigation completed successfully", icon: CheckCircle },
+    { type: "warning", message: "Low soil moisture detected", icon: AlertCircle },
+    { type: "info", message: "System update available", icon: Info },
+  ];
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>System Alerts</CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-3">
+        {alerts.map((alert, idx) => (
+          <Alert key={idx} variant={alert.type === "warning" ? "destructive" : "default"}>
+            <alert.icon className="h-4 w-4" />
+            <AlertDescription>{alert.message}</AlertDescription>
+          </Alert>
+        ))}
+      </CardContent>
+    </Card>
+  );
+};

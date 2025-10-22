@@ -1,0 +1,35 @@
+import { useState, useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { SensorCard } from "@/components/SensorCard";
+import { IrrigationControl } from "@/components/IrrigationControl";
+import { AlertsPanel } from "@/components/AlertsPanel";
+import { EnvironmentalChart } from "@/components/EnvironmentalChart";
+import { Thermometer, Droplets, Sun, Activity, Leaf } from "lucide-react";
+import heroImage from "@/assets/hero-farm.jpg";
+
+const Index = () => {
+  const [sensorData, setSensorData] = useState({
+    temperature: 25,
+    humidity: 62,
+    moisture: 42,
+    light: 850,
+  });
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setSensorData({
+        temperature: Math.round(20 + Math.random() * 10),
+        humidity: Math.round(55 + Math.random() * 20),
+        moisture: Math.round(35 + Math.random() * 15),
+        light: Math.round(700 + Math.random() * 400),
+      });
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div className="min-h-screen">
+      {/* Hero, Dashboard, Features sections */}
+    </div>
+  );
+};
